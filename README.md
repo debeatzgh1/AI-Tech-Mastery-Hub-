@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Tech & AI Hub | Flashcards Learning Portal</title>
+<title>Tech & AI Hub | ppt Learning Portal</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -179,7 +179,7 @@ FLASHCARDS
 
 .flash-image{
     position:relative;
-    height:220px;
+    height:200px;
     overflow:hidden;
 }
 
@@ -243,7 +243,7 @@ BUTTONS
 
 .btn{
     flex:1;
-    min-width:140px;
+    min-width:100px;
     border:none;
     padding:15px 18px;
     border-radius:18px;
