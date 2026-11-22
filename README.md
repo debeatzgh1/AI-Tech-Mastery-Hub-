@@ -523,7 +523,7 @@ RESPONSIVE
                     <button class="btn btn-primary"
                     onclick="openViewer(
                     'AI Basics – Getting Started',
-                    'https://docs.google.com/presentation/d/1qbzVn-V2perZlgAqqfZ4N9h7jiCIkm2k/preview',
+                    'https://github.com/debeatzgh1/Digital-Creator-s-Essential-Guides-Tools',
                     'https://docs.google.com/presentation/d/1qbzVn-V2perZlgAqqfZ4N9h7jiCIkm2k/export/pptx'
                     )">
 
@@ -578,7 +578,7 @@ RESPONSIVE
                     <button class="btn btn-primary"
                     onclick="openViewer(
                     'Digital Marketing Overview',
-                    'https://docs.google.com/presentation/d/193J0ARH2RRV0pGgujy4EUifdJ_9fZ0ueZ5_DW2El2Bo/preview',
+                    'https://github.com/debeatzgh1/TechAdapt-Solutions-Strategies-for-Modern-Startups-and-Individuals',
                     'https://docs.google.com/presentation/d/193J0ARH2RRV0pGgujy4EUifdJ_9fZ0ueZ5_DW2El2Bo/export/pptx'
                     )">
 
@@ -633,7 +633,7 @@ RESPONSIVE
                     <button class="btn btn-primary"
                     onclick="openViewer(
                     'AI Productivity Tools',
-                    'https://docs.google.com/presentation/d/1rJh0nWaCWphF8aIYFuQW1oFheQeagrjH/preview',
+                    'https://github.com/debeatzgh1/Digital-Creator-s-Essential-Guides-Tools',
                     'https://docs.google.com/presentation/d/1rJh0nWaCWphF8aIYFuQW1oFheQeagrjH/export/pptx'
                     )">
 
