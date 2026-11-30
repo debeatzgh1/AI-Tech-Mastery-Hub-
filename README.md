@@ -1,395 +1,817 @@
 
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brand Hub | Digital Ecosystem</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .active-thumb { border-color: #3b82f6; transform: scale(1.05); }
-        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tech & AI Hub | ppt Learning Portal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+
+:root{
+    --bg:#07111f;
+    --card:#0f172a;
+    --card2:#111c33;
+    --primary:#00e5ff;
+    --secondary:#7c3aed;
+    --text:#f8fafc;
+    --muted:#94a3b8;
+    --border:rgba(255,255,255,.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:
+    linear-gradient(180deg,#040816,#07111f,#0c1730);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+/* =========================
+HERO
+========================= */
+
+.hero{
+    padding:120px 7% 90px;
+    text-align:center;
+    position:relative;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+    radial-gradient(circle at top right,
+    rgba(0,229,255,.15),
+    transparent 40%);
+    pointer-events:none;
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 22px;
+    border-radius:999px;
+    background:rgba(0,229,255,.08);
+    border:1px solid rgba(0,229,255,.14);
+    color:#a5f3fc;
+    margin-bottom:28px;
+    font-size:.85rem;
+}
+
+.hero h1{
+    font-size:clamp(2.8rem,8vw,5.6rem);
+    line-height:1.05;
+    font-weight:900;
+    margin-bottom:24px;
+}
+
+.hero h1 span{
+    background:
+    linear-gradient(90deg,var(--primary),#818cf8);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+    max-width:820px;
+    margin:auto;
+    color:var(--muted);
+    line-height:1.9;
+    font-size:1.05rem;
+}
+
+/* =========================
+TOP STATS
+========================= */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:22px;
+    padding:0 7% 70px;
+}
+
+.stat-card{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:28px;
+    padding:30px;
+}
+
+.stat-card h3{
+    font-size:2.4rem;
+    margin-bottom:8px;
+}
+
+.stat-card p{
+    color:var(--muted);
+}
+
+/* =========================
+SECTION
+========================= */
+
+.section{
+    padding:40px 7% 90px;
+}
+
+.section-title{
+    margin-bottom:40px;
+}
+
+.section-title span{
+    color:var(--primary);
+    font-size:.8rem;
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+
+.section-title h2{
+    font-size:2.4rem;
+    margin-top:12px;
+}
+
+.section-title p{
+    color:var(--muted);
+    margin-top:14px;
+    max-width:760px;
+    line-height:1.8;
+}
+
+/* =========================
+FLASHCARDS
+========================= */
+
+.flash-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:28px;
+}
+
+.flash-card{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:30px;
+    overflow:hidden;
+    transition:.4s ease;
+    position:relative;
+}
+
+.flash-card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(0,229,255,.18);
+}
+
+.flash-image{
+    position:relative;
+    height:200px;
+    overflow:hidden;
+}
+
+.flash-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:1s ease;
+}
+
+.flash-card:hover .flash-image img{
+    transform:scale(1.06);
+}
+
+.flash-overlay{
+    position:absolute;
+    inset:0;
+    background:
+    linear-gradient(to top,
+    rgba(0,0,0,.88),
+    transparent);
+}
+
+.flash-content{
+    padding:28px;
+}
+
+.flash-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(0,229,255,.08);
+    border:1px solid rgba(0,229,255,.12);
+    color:#a5f3fc;
+    padding:8px 14px;
+    border-radius:999px;
+    font-size:.75rem;
+    margin-bottom:18px;
+}
+
+.flash-content h3{
+    font-size:1.4rem;
+    margin-bottom:12px;
+}
+
+.flash-content p{
+    color:var(--muted);
+    line-height:1.8;
+    margin-bottom:24px;
+}
+
+/* =========================
+BUTTONS
+========================= */
+
+.btn-group{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    flex:1;
+    min-width:100px;
+    border:none;
+    padding:15px 18px;
+    border-radius:18px;
+    font-weight:800;
+    cursor:pointer;
+    text-decoration:none;
+    text-align:center;
+    transition:.35s ease;
+}
+
+.btn-primary{
+    background:
+    linear-gradient(135deg,var(--primary),#818cf8);
+    color:#00111a;
+}
+
+.btn-secondary{
+    background:rgba(255,255,255,.06);
+    color:#fff;
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+/* =========================
+VIEWER
+========================= */
+
+.viewer-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.92);
+    backdrop-filter:blur(16px);
+    z-index:99999;
+    display:none;
+    flex-direction:column;
+}
+
+.viewer-overlay.active{
+    display:flex;
+    animation:fadeIn .5s ease;
+}
+
+.viewer-header{
+    height:74px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 25px;
+    background:#0f172a;
+    border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.viewer-header h3{
+    font-size:1rem;
+}
+
+.viewer-actions{
+    display:flex;
+    gap:12px;
+}
+
+.viewer-btn{
+    border:none;
+    padding:12px 18px;
+    border-radius:14px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.viewer-close{
+    background:#ef4444;
+    color:#fff;
+}
+
+.viewer-download{
+    background:
+    linear-gradient(135deg,var(--primary),#818cf8);
+    color:#00111a;
+}
+
+#slideFrame{
+    flex-grow:1;
+    width:100%;
+    border:none;
+}
+
+/* =========================
+POPUP
+========================= */
+
+.popup{
+    position:fixed;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(92%,420px);
+    background:#0f172a;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:28px;
+    padding:24px;
+    z-index:9999;
+    opacity:0;
+    visibility:hidden;
+    transition:1s ease;
+}
+
+.popup.active{
+    opacity:1;
+    visibility:visible;
+    bottom:50px;
+}
+
+.popup h3{
+    margin-bottom:10px;
+}
+
+.popup p{
+    color:var(--muted);
+    line-height:1.8;
+    margin-bottom:18px;
+}
+
+.popup button{
+    width:100%;
+    border:none;
+    padding:15px;
+    border-radius:16px;
+    background:
+    linear-gradient(135deg,var(--primary),#818cf8);
+    color:#00111a;
+    font-weight:800;
+    cursor:pointer;
+}
+
+/* =========================
+ANIMATIONS
+========================= */
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:scale(.96);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* =========================
+RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+.hero{
+    padding-top:100px;
+}
+
+.btn{
+    width:100%;
+}
+
+.viewer-header{
+    flex-direction:column;
+    gap:12px;
+    height:auto;
+    padding:18px;
+}
+
+}
+
+</style>
 </head>
-<body class="bg-gray-100 font-sans text-slate-900 pb-20">
 
-    <div class="max-w-6xl mx-auto px-4 py-12 space-y-16">
-        
-        <section id="fax-section" class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
-            <div class="bg-blue-600 p-4 text-white flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <span class="animate-pulse w-3 h-3 bg-red-400 rounded-full"></span>
-                    <h2 class="font-bold tracking-tight uppercase">Incoming Fax: System Status</h2>
-                </div>
-                <span class="text-xs font-mono opacity-80">REF_ID: 2026_DHUB</span>
-            </div>
-            
-            <div class="p-8 grid md:grid-cols-3 gap-8">
-                <div class="col-span-2 space-y-6">
-                    <h1 class="text-4xl font-black text-slate-800">Welcome to the Hub.</h1>
-                    <p class="text-slate-600 text-lg leading-relaxed">
-                        Data packets have been organized into three tiers. Following this brief, you will see our <span class="text-blue-600 font-bold">Automated Premium Tools</span> and finally our <span class="text-green-600 font-bold">User-Interactive Directory</span>.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-slate-100 border border-slate-200 px-3 py-1 rounded-full text-xs font-bold text-slate-500">#E-COMMERCE</span>
-                        <span class="bg-slate-100 border border-slate-200 px-3 py-1 rounded-full text-xs font-bold text-slate-500">#WEB3</span>
-                        <span class="bg-slate-100 border border-slate-200 px-3 py-1 rounded-full text-xs font-bold text-slate-500">#AI_TOOLS</span>
-                        <span class="bg-blue-100 border border-blue-200 px-3 py-1 rounded-full text-xs font-bold text-blue-600">NEW_ARRIVALS</span>
-                    </div>
-                </div>
-                <div class="bg-slate-50 p-6 rounded-2xl border-2 border-dashed border-slate-200">
-                    <h3 class="font-bold mb-4 text-slate-700">Quick Stats</h3>
-                    <div class="space-y-3">
-                        <div class="flex justify-between text-sm"><span>Active Tools:</span> <span class="font-bold">18+</span></div>
-                        <div class="flex justify-between text-sm"><span>Network Status:</span> <span class="text-green-500 font-bold">Stable</span></div>
-                        <div class="flex justify-between text-sm"><span>Last Update:</span> <span class="font-bold">2 mins ago</span></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="auto-carousel" class="space-y-6">
-            <div class="flex justify-between items-end">
-                <h2 class="text-2xl font-bold border-l-4 border-blue-600 pl-4">Premium Partners <span class="text-slate-400 font-normal">(Auto-Cycle)</span></h2>
-            </div>
-
-            <div class="relative rounded-3xl overflow-hidden h-[450px] shadow-2xl bg-black">
-                <div id="auto-track" class="flex h-full transition-transform duration-1000 ease-in-out">
-                    <div class="min-w-full relative">
-                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200" class="w-full h-full object-cover opacity-70" alt="Appgeyser">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent flex items-end p-12">
-                            <div class="max-w-xl">
-                                <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-xs font-bold uppercase mb-4 inline-block">App Builder</span>
-                                <h3 class="text-5xl font-black text-white">Appgeyser</h3>
-                                <p class="text-gray-300 mt-4 text-lg">The world's easiest platform to convert your creative ideas into fully functional Android apps.</p>
-                                <button class="mt-6 bg-white text-black px-8 py-3 rounded-full font-bold hover:bg-blue-500 hover:text-white transition">Launch Tool</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="min-w-full relative">
-                        <img src="https://images.unsplash.com/photo-1551288049-bbbda536339a?auto=format&fit=crop&w=1200" class="w-full h-full object-cover opacity-70" alt="Adsterra">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent flex items-end p-12">
-                            <div class="max-w-xl">
-                                <span class="bg-amber-500 text-white px-3 py-1 rounded-md text-xs font-bold uppercase mb-4 inline-block">Monetization</span>
-                                <h3 class="text-5xl font-black text-white">Adsterra</h3>
-                                <p class="text-gray-300 mt-4 text-lg">High-yield advertising network for publishers and advertisers seeking global reach.</p>
-                                <button class="mt-6 bg-white text-black px-8 py-3 rounded-full font-bold hover:bg-amber-500 hover:text-white transition">Explore Adsterra</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="user-carousel" class="space-y-8">
-            <div class="text-center">
-                <span class="text-blue-600 font-bold text-sm tracking-widest uppercase">The Directory</span>
-                <h2 class="text-4xl font-black text-slate-800">Choose Your Path</h2>
-                <p class="text-slate-500 mt-2">Interact with the cards below to see more details in the viewer.</p>
-            </div>
-
-            <div class="grid lg:grid-cols-4 gap-6">
-                <div class="lg:col-span-1 space-y-4 max-h-[500px] overflow-y-auto pr-2 no-scrollbar">
-                    
-                    <div onclick="changeSlide(this, 'Telegram Earning', 'Join our verified crypto mining and earning bots on Telegram.', 'https://images.unsplash.com/photo-1614680376593-902f74cf0d41?auto=format&fit=crop&w=800', 'EARNING')" class="cursor-pointer group bg-white p-3 rounded-2xl shadow-sm border-2 border-blue-500 transition-all hover:shadow-md">
-                        <img src="https://images.unsplash.com/photo-1614680376593-902f74cf0d41?auto=format&fit=crop&w=150" class="w-full h-24 object-cover rounded-xl mb-2" alt="p1">
-                        <span class="text-[10px] font-black text-blue-600">#CRYPTO</span>
-                        <h4 class="font-bold text-sm">Telegram Bots</h4>
-                    </div>
-
-                    <div onclick="changeSlide(this, 'E-Commerce Global', 'Connect with Alibaba, Ecwid, and dropshipping tools.', 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800', 'COMMERCE')" class="cursor-pointer group bg-white p-3 rounded-2xl shadow-sm border-2 border-transparent hover:border-blue-200 transition-all">
-                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=150" class="w-full h-24 object-cover rounded-xl mb-2" alt="p2">
-                        <span class="text-[10px] font-black text-green-600">#SHOPPING</span>
-                        <h4 class="font-bold text-sm">Global Markets</h4>
-                    </div>
-
-                    <div onclick="changeSlide(this, 'Creative Suite', 'Logo makers, Stylsi AI, and design automation.', 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800', 'DESIGN')" class="cursor-pointer group bg-white p-3 rounded-2xl shadow-sm border-2 border-transparent hover:border-blue-200 transition-all">
-                        <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=150" class="w-full h-24 object-cover rounded-xl mb-2" alt="p3">
-                        <span class="text-[10px] font-black text-purple-600">#AI_DESIGN</span>
-                        <h4 class="font-bold text-sm">Stylsi AI</h4>
-                    </div>
-
-                    <div onclick="changeSlide(this, 'Tech & Hosting', 'Hosterbox and technical infrastructure for websites.', 'https://images.unsplash.com/photo-1558494949-ef010cbdcc51?auto=format&fit=crop&w=800', 'INFRA')" class="cursor-pointer group bg-white p-3 rounded-2xl shadow-sm border-2 border-transparent hover:border-blue-200 transition-all">
-                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc51?auto=format&fit=crop&w=150" class="w-full h-24 object-cover rounded-xl mb-2" alt="p4">
-                        <span class="text-[10px] font-black text-red-600">#HOSTING</span>
-                        <h4 class="font-bold text-sm">Hosterbox</h4>
-                    </div>
-
-                </div>
-
-                <div class="lg:col-span-3 h-[500px] relative rounded-3xl overflow-hidden shadow-2xl bg-white border border-slate-200">
-                    <img id="viewer-img" src="https://images.unsplash.com/photo-1614680376593-902f74cf0d41?auto=format&fit=crop&w=1000" class="w-full h-full object-cover transition-opacity duration-500" alt="Display">
-                    <div class="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/40 to-transparent flex items-center p-12">
-                        <div class="max-w-md text-white">
-                            <span id="viewer-tag" class="bg-blue-500 px-2 py-1 rounded text-[10px] font-bold tracking-widest uppercase">EARNING</span>
-                            <h3 id="viewer-title" class="text-4xl font-black mt-2">Telegram Earning</h3>
-                            <p id="viewer-desc" class="text-slate-200 mt-4 leading-relaxed">Join our verified crypto mining and earning bots on Telegram.</p>
-                            <div class="mt-8 flex gap-3">
-                                <button class="bg-blue-600 px-6 py-2 rounded-lg font-bold hover:bg-blue-700 transition">View Full Catalog</button>
-                                <button class="bg-white/10 backdrop-blur-md border border-white/20 px-6 py-2 rounded-lg font-bold hover:bg-white/20 transition">Copy Link</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </div>
-
-    <script>
-        // Auto Carousel Timing
-        let autoPos = 0;
-        const autoTrack = document.getElementById('auto-track');
-        setInterval(() => {
-            autoPos = (autoPos + 1) % 2; // Adjust based on number of slides
-            autoTrack.style.transform = `translateX(-${autoPos * 100}%)`;
-        }, 5000);
-
-        // User Interactive Carousel Function
-        function changeSlide(element, title, desc, img, tag) {
-            // Update Text & Image
-            const imgEl = document.getElementById('viewer-img');
-            imgEl.style.opacity = '0';
-            
-            setTimeout(() => {
-                imgEl.src = img;
-                document.getElementById('viewer-title').innerText = title;
-                document.getElementById('viewer-desc').innerText = desc;
-                document.getElementById('viewer-tag').innerText = tag;
-                imgEl.style.opacity = '1';
-            }, 300);
-
-            // Update Thumbnail Styling
-            document.querySelectorAll('#user-carousel div[onclick]').forEach(card => {
-                card.classList.remove('border-blue-500', 'shadow-md');
-                card.classList.add('border-transparent');
-            });
-            element.classList.remove('border-transparent');
-            element.classList.add('border-blue-500', 'shadow-md');
-        }
-    </script>
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Debeatzgh Digital Ecosystem</title>
-    <style>
-        :root {
-            --bg: #0d1117;
-            --card: #161b22;
-            --accent: #FF1493; /* Deep Pink */
-            --accent-glow: rgba(255, 20, 147, 0.3);
-            --text-main: #e6edf3;
-            --text-dim: #8b949e;
-            --border: #30363d;
-        }
-
-        * { box-sizing: border-box; transition: all 0.3s ease; }
-
-        body {
-            margin: 0;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg);
-            color: var(--text-main);
-            overflow-x: hidden;
-        }
-
-        /* --- SECTION 1: INTERACTIVE BANNER OVERLAYS --- */
-        .banner-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-            padding: 40px 5%;
-            margin-top: 20px;
-        }
-
-        .banner-card {
-            position: relative;
-            height: 180px;
-            background: linear-gradient(135deg, #1c2128 0%, #0d1117 100%);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            overflow: hidden;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 25px;
-        }
-
-        .banner-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        .banner-card h3 {
-            margin: 0;
-            font-size: 1.2rem;
-            color: var(--accent);
-        }
-
-        .banner-card p {
-            font-size: 0.85rem;
-            color: var(--text-dim);
-            margin: 10px 0 0;
-        }
-
-        .banner-card::after {
-            content: 'Launch Preview ↗';
-            position: absolute;
-            bottom: 15px;
-            right: 15px;
-            font-size: 0.7rem;
-            font-weight: bold;
-            opacity: 0.5;
-        }
-
-        /* --- SECTION 2: AUTO-SLIDE GLOBAL FEED --- */
-        .marquee-section {
-            background: #000;
-            padding: 50px 0;
-            border-top: 1px solid var(--border);
-            overflow: hidden;
-        }
-
-        .marquee-container {
-            display: flex;
-            width: max-content;
-            animation: scroll 60s linear infinite;
-        }
-
-        .marquee-item {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 15px 30px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 50px;
-            margin-right: 20px;
-            text-decoration: none;
-            color: inherit;
-            white-space: nowrap;
-        }
-
-        .marquee-item:hover {
-            border-color: var(--accent);
-            background: #21262d;
-        }
-
-        .badge {
-            background: var(--accent);
-            color: white;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 0.6rem;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-
-        .category-tag {
-            color: var(--text-dim);
-            font-size: 0.7rem;
-            font-family: monospace;
-        }
-
-        /* --- IFRAME OVERLAY SYSTEM --- */
-        #overlay-container {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.9);
-            backdrop-filter: blur(10px);
-            display: none;
-            z-index: 10000;
-            flex-direction: column;
-        }
-
-        .overlay-header {
-            height: 60px;
-            padding: 0 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: var(--card);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .close-trigger {
-            background: var(--accent);
-            color: white;
-            border: none;
-            padding: 8px 5px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        #overlay-iframe {
-            width: 100%;
-            flex-grow: 1;
-            border: none;
-        }
-
-        /* --- ANIMATIONS --- */
-        @keyframes scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .section-title {
-            padding: 0 5%;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--accent);
-            margin-top: 40px;
-        }
-    </style>
-</head>
 <body>
 
-    <h2 class="section-title">01. Interactive Workspaces</h2>
-    <div class="banner-grid" id="bannerGrid">
-        </div>
+<!-- HERO -->
+<section class="hero">
 
-    <h2 class="section-title">02. Global Resource Marquee</h2>
-    <div class="marquee-section">
-        <div class="marquee-container" id="marqueeTrack">
+    <div class="badge">
+        <i class="fas fa-graduation-cap"></i>
+        AI + Digital Learning Experience
+    </div>
+
+    <h1>
+        Tech &
+        <span>AI Hub</span>
+    </h1>
+
+    <p>
+        Professional flashcards learning portal designed for GitHub Pages,
+        Blogger, online classrooms, students, creators,
+        side hustlers, and AI beginners.
+        Learn AI, Digital Marketing, SEO, Monetization,
+        and Productivity through interactive slide decks.
+    </p>
+
+</section>
+
+<!-- STATS -->
+<section class="stats">
+
+    <div class="stat-card">
+        <h3>12+</h3>
+        <p>Professional Learning Decks</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>AI</h3>
+        <p>Beginner Friendly Learning</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>SEO</h3>
+        <p>Digital Marketing Tutorials</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>24/7</h3>
+        <p>Online Access Experience</p>
+    </div>
+
+</section>
+
+<!-- AI SECTION -->
+<section class="section">
+
+    <div class="section-title">
+
+        <span>Artificial Intelligence</span>
+
+        <h2>Decoding AI Flashcards</h2>
+
+        <p>
+            Learn the fundamentals of AI,
+            productivity tools, automation,
+            digital careers, and future technologies.
+        </p>
+
+    </div>
+
+    <div class="flash-grid">
+
+        <!-- CARD -->
+        <div class="flash-card lazy-card">
+
+            <div class="flash-image">
+
+                <img loading="lazy"
+                src="https://debeatzgh.wordpress.com/wp-content/uploads/2025/08/designacleanflat-layofalaptopshowingcodeoraidiagramspairedwithanotebookandcoffee-capturingproductivityanddigitalcreativity3607438369271002624.jpg">
+
+                <div class="flash-overlay"></div>
+
             </div>
-    </div>
 
-    <div id="overlay-container">
-        <div class="overlay-header">
-            <span id="overlay-title" style="font-weight: bold; color: var(--accent);">Resource Preview</span>
-            <button class="close-trigger" onclick="closeOverlay()">▪️</button>
+            <div class="flash-content">
+
+                <div class="flash-tag">
+                    <i class="fas fa-robot"></i>
+                    AI Basics
+                </div>
+
+                <h3>AI Basics – Getting Started</h3>
+
+                <p>
+                    Discover AI fundamentals,
+                    machine learning concepts,
+                    and beginner-friendly AI tools.
+                </p>
+
+                <div class="btn-group">
+
+                    <button class="btn btn-primary"
+                    onclick="openViewer(
+                    'AI Basics – Getting Started',
+                    'https://github.com/debeatzgh1/Digital-Creator-s-Essential-Guides-Tools',
+                    'https://docs.google.com/presentation/d/1qbzVn-V2perZlgAqqfZ4N9h7jiCIkm2k/export/pptx'
+                    )">
+
+                    Open Slides
+
+                    </button>
+
+                    <a class="btn btn-secondary"
+                    href="https://docs.google.com/presentation/d/1qbzVn-V2perZlgAqqfZ4N9h7jiCIkm2k/export/pptx"
+                    target="_blank">
+
+                    Download PPT
+
+                    </a>
+
+                </div>
+
+            </div>
+
         </div>
-        <iframe id="overlay-iframe" src=""></iframe>
+
+        <!-- CARD -->
+        <div class="flash-card lazy-card">
+
+            <div class="flash-image">
+
+                <img loading="lazy"
+                src="https://debeatzgh.wordpress.com/wp-content/uploads/2025/09/facebookposttemplateprompt-digitalmarketingthumbnailidea28attachimage29acleanmoderngraphicwithtextoverlaymasterdigitalmarketingiconsofinstagramanalyticstargetwebsiteemail2812944137932373.jpg">
+
+                <div class="flash-overlay"></div>
+
+            </div>
+
+            <div class="flash-content">
+
+                <div class="flash-tag">
+                    <i class="fas fa-chart-line"></i>
+                    Marketing
+                </div>
+
+                <h3>Digital Marketing Overview</h3>
+
+                <p>
+                    Learn social media growth,
+                    SEO strategies,
+                    online branding,
+                    and monetization systems.
+                </p>
+
+                <div class="btn-group">
+
+                    <button class="btn btn-primary"
+                    onclick="openViewer(
+                    'Digital Marketing Overview',
+                    'https://github.com/debeatzgh1/TechAdapt-Solutions-Strategies-for-Modern-Startups-and-Individuals',
+                    'https://docs.google.com/presentation/d/193J0ARH2RRV0pGgujy4EUifdJ_9fZ0ueZ5_DW2El2Bo/export/pptx'
+                    )">
+
+                    Open Slides
+
+                    </button>
+
+                    <a class="btn btn-secondary"
+                    href="https://docs.google.com/presentation/d/193J0ARH2RRV0pGgujy4EUifdJ_9fZ0ueZ5_DW2El2Bo/export/pptx"
+                    target="_blank">
+
+                    Download PPT
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CARD -->
+        <div class="flash-card lazy-card">
+
+            <div class="flash-image">
+
+                <img loading="lazy"
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+
+                <div class="flash-overlay"></div>
+
+            </div>
+
+            <div class="flash-content">
+
+                <div class="flash-tag">
+                    <i class="fas fa-lightbulb"></i>
+                    Productivity
+                </div>
+
+                <h3>AI Productivity Tools</h3>
+
+                <p>
+                    Explore automation apps,
+                    AI assistants,
+                    content generators,
+                    and workflow systems.
+                </p>
+
+                <div class="btn-group">
+
+                    <button class="btn btn-primary"
+                    onclick="openViewer(
+                    'AI Productivity Tools',
+                    'https://github.com/debeatzgh1/Digital-Creator-s-Essential-Guides-Tools',
+                    'https://docs.google.com/presentation/d/1rJh0nWaCWphF8aIYFuQW1oFheQeagrjH/export/pptx'
+                    )">
+
+                    Open Slides
+
+                    </button>
+
+                    <a class="btn btn-secondary"
+                    href="https://docs.google.com/presentation/d/1rJh0nWaCWphF8aIYFuQW1oFheQeagrjH/export/pptx"
+                    target="_blank">
+
+                    Download PPT
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
 
-    <script>
-        const resources = [
-            { name: "", url: "https://debeatzgh1.github.io/1/", cat: "System", desc: "Core ecosystem dashboard" },
-            { name: "", url: "https://debeatzgh1.github.io/ai-chat/", cat: "Intelligence", desc: "Next-gen LLM interface" },
-            { name: "", url: "https://debeatzgh1.github.io/posts/", cat: "Social", desc: "Latest updates and threads" },
-            { name: "Portfolio", url: "https://debeatzgh1.github.io/Personal-Portfolio-site-/", cat: "Personal", desc: "Showcase of expertise" },
-            { name: "Hub", url: "https://debeatzgh1.github.io/Debeatzgh-Collaborators-Hub/", cat: "Growth", desc: "Network & Build together" },
-            { name: "AI Kit", url: "https://debeatzgh1.github.io/Decode-AI-starter-kit-/", cat: "Tools", desc: "Beginner AI resource guide" },
-            { name: "Side Hustle", url: "https://debeatzgh1.github.io/The-Ultimate-Guide-to-Side-Hustle/", cat: "Business", desc: "Monetize your skills" },
-            { name: "Components", url: "https://debeatzgh1.github.io/firebase-front-end-components/", cat: "Dev", desc: "Reusable UI logic" },
-            { name: "Sales Engine", url: "https://debeatzgh1.github.io/sales/", cat: "Business", desc: "Convert leads to customers" },
-            { name: "Bio", url: "https://msha.ke/debeatzgh", cat: "Profile", desc: "Unified link management" },
-            { name: "✅", url: "https://debeatzgh1.github.io/Modern-homepage-styling-with-TailwindCSS-/", cat: "Design", desc: "Modern utility CSS" },
-            { name: "Popup Generator", url: "https://debeatzgh1.github.io/popup-html-page-generator-blogger/", cat: "Marketing", desc: "Custom lead capture" },
-            { name: "Floating Dock", url: "https://debeatzgh1.github.io/-Floating-Dock-Sm
+</section>
+
+<!-- VIEWER -->
+<div class="viewer-overlay"
+id="viewerOverlay">
+
+    <div class="viewer-header">
+
+        <h3 id="viewerTitle">
+            Slides Viewer
+        </h3>
+
+        <div class="viewer-actions">
+
+            <a id="downloadBtn"
+            class="viewer-btn viewer-download"
+            target="_blank">
+
+            <i class="fas fa-download"></i>
+            Download PPT
+
+            </a>
+
+            <button class="viewer-btn viewer-close"
+            onclick="closeViewer()">
+
+            <i class="fas fa-times"></i>
+            Close
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <iframe id="slideFrame"
+    loading="lazy"
+    allowfullscreen></iframe>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup"
+id="welcomePopup">
+
+    <h3>
+        Welcome to Tech & AI Hub
+    </h3>
+
+    <p>
+        Explore interactive AI and Digital Marketing
+        flashcards with live slides viewer,
+        downloadable PowerPoint decks,
+        and professional learning experience.
+    </p>
+
+    <button onclick="closePopup()">
+        Start Learning
+    </button>
+
+</div>
+
+<script>
+
+/* =========================
+VIEWER
+========================= */
+
+function openViewer(title,url,download){
+
+    document
+    .getElementById('viewerOverlay')
+    .classList
+    .add('active');
+
+    document
+    .getElementById('slideFrame')
+    .src=url;
+
+    document
+    .getElementById('viewerTitle')
+    .innerText=title;
+
+    document
+    .getElementById('downloadBtn')
+    .href=download;
+
+}
+
+function closeViewer(){
+
+    document
+    .getElementById('viewerOverlay')
+    .classList
+    .remove('active');
+
+    document
+    .getElementById('slideFrame')
+    .src='';
+
+}
+
+/* =========================
+POPUP
+========================= */
+
+setTimeout(()=>{
+
+    document
+    .getElementById('welcomePopup')
+    .classList
+    .add('active');
+
+},3500);
+
+function closePopup(){
+
+    document
+    .getElementById('welcomePopup')
+    .classList
+    .remove('active');
+
+}
+
+/* =========================
+LAZY ANIMATION
+========================= */
+
+const cards =
+document.querySelectorAll('.lazy-card');
+
+const observer =
+new IntersectionObserver((entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.style.opacity='1';
+entry.target.style.transform='translateY(0)';
+
+}
+
+});
+
+});
+
+cards.forEach(card=>{
+
+card.style.opacity='0';
+card.style.transform='translateY(40px)';
+card.style.transition='1s ease';
+
+observer.observe(card);
+
+});
+
+</script>
