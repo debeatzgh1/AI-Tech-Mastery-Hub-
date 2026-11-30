@@ -1,6 +1,275 @@
 
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debeatzgh Digital Ecosystem</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --card: #161b22;
+            --accent: #FF1493; /* Deep Pink */
+            --accent-glow: rgba(255, 20, 147, 0.3);
+            --text-main: #e6edf3;
+            --text-dim: #8b949e;
+            --border: #30363d;
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s ease; }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* --- SECTION 1: INTERACTIVE BANNER OVERLAYS --- */
+        .banner-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 40px 5%;
+            margin-top: 20px;
+        }
+
+        .banner-card {
+            position: relative;
+            height: 180px;
+            background: linear-gradient(135deg, #1c2128 0%, #0d1117 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .banner-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .banner-card h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        .banner-card p {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin: 10px 0 0;
+        }
+
+        .banner-card::after {
+            content: 'Launch Preview ↗';
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            opacity: 0.5;
+        }
+
+        /* --- SECTION 2: AUTO-SLIDE GLOBAL FEED --- */
+        .marquee-section {
+            background: #000;
+            padding: 50px 0;
+            border-top: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .marquee-container {
+            display: flex;
+            width: max-content;
+            animation: scroll 60s linear infinite;
+        }
+
+        .marquee-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 30px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            margin-right: 20px;
+            text-decoration: none;
+            color: inherit;
+            white-space: nowrap;
+        }
+
+        .marquee-item:hover {
+            border-color: var(--accent);
+            background: #21262d;
+        }
+
+        .badge {
+            background: var(--accent);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.6rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .category-tag {
+            color: var(--text-dim);
+            font-size: 0.7rem;
+            font-family: monospace;
+        }
+
+        /* --- IFRAME OVERLAY SYSTEM --- */
+        #overlay-container {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(10px);
+            display: none;
+            z-index: 10000;
+            flex-direction: column;
+        }
+
+        .overlay-header {
+            height: 60px;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .close-trigger {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #overlay-iframe {
+            width: 100%;
+            flex-grow: 1;
+            border: none;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .section-title {
+            padding: 0 5%;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2 class="section-title">01. Interactive Workspaces</h2>
+    <div class="banner-grid" id="bannerGrid">
+        </div>
+
+    <h2 class="section-title">02. Global Resource Marquee</h2>
+    <div class="marquee-section">
+        <div class="marquee-container" id="marqueeTrack">
+            </div>
+    </div>
+
+    <div id="overlay-container">
+        <div class="overlay-header">
+            <span id="overlay-title" style="font-weight: bold; color: var(--accent);">Resource Preview</span>
+            <button class="close-trigger" onclick="closeOverlay()">▪️</button>
+        </div>
+        <iframe id="overlay-iframe" src=""></iframe>
+    </div>
+
+    <script>
+        const resources = [
+            { name: "", url: "https://debeatzgh1.github.io/1/", cat: "System", desc: "Core ecosystem dashboard" },
+            { name: "", url: "https://debeatzgh1.github.io/ai-chat/", cat: "Intelligence", desc: "Next-gen LLM interface" },
+            { name: "", url: "https://debeatzgh1.github.io/posts/", cat: "Social", desc: "Latest updates and threads" },
+            { name: "Portfolio", url: "https://debeatzgh1.github.io/Personal-Portfolio-site-/", cat: "Personal", desc: "Showcase of expertise" },
+            { name: "Hub", url: "https://debeatzgh1.github.io/Debeatzgh-Collaborators-Hub/", cat: "Growth", desc: "Network & Build together" },
+            { name: "AI Kit", url: "https://debeatzgh1.github.io/Decode-AI-starter-kit-/", cat: "Tools", desc: "Beginner AI resource guide" },
+            { name: "Side Hustle", url: "https://debeatzgh1.github.io/The-Ultimate-Guide-to-Side-Hustle/", cat: "Business", desc: "Monetize your skills" },
+            { name: "Components", url: "https://debeatzgh1.github.io/firebase-front-end-components/", cat: "Dev", desc: "Reusable UI logic" },
+            { name: "Sales Engine", url: "https://debeatzgh1.github.io/sales/", cat: "Business", desc: "Convert leads to customers" },
+            { name: "Bio", url: "https://msha.ke/debeatzgh", cat: "Profile", desc: "Unified link management" },
+            { name: "✅", url: "https://debeatzgh1.github.io/Modern-homepage-styling-with-TailwindCSS-/", cat: "Design", desc: "Modern utility CSS" },
+            { name: "Popup Generator", url: "https://debeatzgh1.github.io/popup-html-page-generator-blogger/", cat: "Marketing", desc: "Custom lead capture" },
+            { name: "Floating Dock", url: "https://debeatzgh1.github.io/-Floating-Dock-Smart-Iframe-Modal/#/", cat: "Utility", desc: "Smart navigation system" }
+        ];
+
+        // Load Section 1 (Banners)
+        const grid = document.getElementById('bannerGrid');
+        resources.forEach(res => {
+            const div = document.createElement('div');
+            div.className = 'banner-card';
+            div.onclick = () => openOverlay(res.url, res.name);
+            div.innerHTML = `
+                <span class="category-tag">// ${res.cat}</span>
+                <h3>${res.name}</h3>
+                <p>${res.desc}</p>
+            `;
+            grid.appendChild(div);
+        });
+
+        // Load Section 2 (Marquee) - Doubled for infinite effect
+        const track = document.getElementById('marqueeTrack');
+        [...resources, ...resources].forEach(res => {
+            const a = document.createElement('a');
+            a.className = 'marquee-item';
+            a.href = res.url;
+            a.target = "_blank";
+            a.innerHTML = `
+                <span class="badge">${res.cat}</span>
+                <strong>${res.name}</strong>
+                <span class="category-tag">↗ New Tab</span>
+            `;
+            track.appendChild(a);
+        });
+
+        function openOverlay(url, name) {
+            const overlay = document.getElementById('overlay-container');
+            const iframe = document.getElementById('overlay-iframe');
+            document.getElementById('overlay-title').innerText = name + " [tools]";
+            
+            iframe.src = url;
+            overlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOverlay() {
+            document.getElementById('overlay-container').style.display = 'none';
+            document.getElementById('overlay-iframe').src = '';
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>
+
+<html lang="en">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
