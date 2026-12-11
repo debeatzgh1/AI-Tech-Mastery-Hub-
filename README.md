@@ -216,7 +216,7 @@
   </div>
 
   <a class="dbz-launch" id="dbzLaunch"
-     href="[https://debeatzgh1.github.io/1/](https://debeatzgh1.github.io/posts/)">
+     href="[https://debeatzgh1.github.io/posts/](https://debeatzgh1.github.io/posts/)">
      Explore →
   </a>
 </div>
