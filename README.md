@@ -1,3 +1,282 @@
+<div id="dbz-premium-banner">
+<style>
+#dbz-premium-banner {
+  --navy:#0F172A;
+  --blue:#2563EB;
+  --green:#10B981;
+  --gold:#F59E0B;
+  font-family:Inter,Arial,sans-serif;
+  position:relative;
+  z-index:999999;
+}
+#dbz-premium-banner * {box-sizing:border-box}
+
+#dbz-premium-banner .dbz-float {
+  position:fixed;
+  top:12px;
+  left:50%;
+  transform:translateX(-50%);
+  width:calc(100% - 24px);
+  max-width:850px;
+  min-height:66px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 13px;
+  color:#fff;
+  background:rgba(15,23,42,.94);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:17px;
+  box-shadow:0 12px 38px rgba(0,0,0,.3);
+  backdrop-filter:blur(18px);
+  transition:.3s ease;
+  animation:dbzEntrance .7s ease both;
+}
+@keyframes dbzEntrance {
+  from {opacity:0;transform:translate(-50%,-25px)}
+  to {opacity:1;transform:translate(-50%,0)}
+}
+#dbz-premium-banner .dbz-brand {
+  width:43px;height:43px;flex-shrink:0;
+  border-radius:13px;
+  display:grid;place-items:center;
+  font-size:19px;font-weight:900;
+  background:linear-gradient(135deg,#2563EB,#10B981);
+  box-shadow:0 0 18px #2563eb55;
+}
+#dbz-premium-banner .dbz-info {
+  flex:1;min-width:0;
+}
+#dbz-premium-banner .dbz-heading {
+  font-size:12px;font-weight:900;
+  letter-spacing:1px;color:#fff;
+  margin-bottom:4px;
+}
+#dbz-premium-banner .dbz-message-window {
+  height:19px;overflow:hidden;
+}
+#dbz-premium-banner .dbz-messages {
+  animation:dbzSlide 12s infinite;
+}
+#dbz-premium-banner .dbz-messages div {
+  height:19px;
+  line-height:19px;
+  font-size:11px;
+  color:#cbd5e1;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+@keyframes dbzSlide {
+  0%,20%{transform:translateY(0)}
+  25%,45%{transform:translateY(-19px)}
+  50%,70%{transform:translateY(-38px)}
+  75%,95%{transform:translateY(-57px)}
+  100%{transform:translateY(0)}
+}
+#dbz-premium-banner .dbz-highlight {
+  color:#10B981;font-weight:800;
+}
+#dbz-premium-banner .dbz-actions {
+  display:flex;align-items:center;gap:7px;
+}
+#dbz-premium-banner .dbz-visit {
+  border:0;border-radius:10px;
+  background:linear-gradient(135deg,#2563EB,#10B981);
+  color:white;padding:11px 15px;
+  font-size:11px;font-weight:900;
+  cursor:pointer;white-space:nowrap;
+  transition:.25s;
+}
+#dbz-premium-banner .dbz-visit:hover {
+  transform:translateY(-2px);
+  box-shadow:0 5px 18px #2563eb66;
+}
+#dbz-premium-banner .dbz-close {
+  background:transparent;border:0;
+  color:#94a3b8;font-size:19px;
+  cursor:pointer;padding:4px;
+}
+#dbz-premium-banner .dbz-expand {
+  position:fixed;
+  top:88px;left:50%;
+  transform:translateX(-50%);
+  width:calc(100% - 28px);
+  max-width:650px;
+  padding:23px;
+  color:#fff;
+  background:#111c30;
+  border:1px solid #334155;
+  border-radius:19px;
+  box-shadow:0 20px 60px #0008;
+  display:none;
+  animation:dbzExpand .3s ease;
+}
+@keyframes dbzExpand {
+  from{opacity:0;transform:translate(-50%,-10px)}
+  to{opacity:1;transform:translate(-50%,0)}
+}
+#dbz-premium-banner .dbz-expand h3 {
+  font-size:19px;margin:0 0 10px;
+}
+#dbz-premium-banner .dbz-expand p {
+  font-size:13px;line-height:1.8;
+  color:#cbd5e1;margin:0 0 16px;
+}
+#dbz-premium-banner .dbz-tags {
+  display:flex;flex-wrap:wrap;gap:7px;
+  margin:12px 0 18px;
+}
+#dbz-premium-banner .dbz-tag {
+  padding:6px 10px;border-radius:20px;
+  background:#1e293b;color:#93c5fd;
+  font-size:10px;font-weight:700;
+}
+#dbz-premium-banner .dbz-launch {
+  display:inline-block;
+  padding:12px 18px;
+  border-radius:10px;
+  background:#10B981;color:#062719;
+  font-weight:900;font-size:12px;
+  text-decoration:none;
+}
+#dbz-premium-banner .dbz-mini {
+  position:fixed;top:13px;right:13px;
+  width:48px;height:48px;
+  display:none;place-items:center;
+  border:1px solid #ffffff44;
+  border-radius:15px;
+  background:#0F172A;color:white;
+  font-size:19px;cursor:pointer;
+  box-shadow:0 5px 20px #0006;
+  animation:dbzPulse 2s infinite;
+}
+@keyframes dbzPulse {
+  50%{box-shadow:0 0 0 8px #2563eb22}
+}
+@media(max-width:520px) {
+  #dbz-premium-banner .dbz-float {
+    min-height:58px;padding:8px;gap:8px;
+  }
+  #dbz-premium-banner .dbz-brand {
+    width:36px;height:36px;font-size:15px;
+  }
+  #dbz-premium-banner .dbz-heading {font-size:10px}
+  #dbz-premium-banner .dbz-messages div {font-size:9px}
+  #dbz-premium-banner .dbz-visit {
+    padding:9px 10px;font-size:9px;
+  }
+  #dbz-premium-banner .dbz-close {font-size:16px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #dbz-premium-banner * {
+    animation:none!important;transition:none!important;
+  }
+}
+</style>
+
+<div class="dbz-float" id="dbzFloat">
+  <div class="dbz-brand">AD</div>
+
+  <div class="dbz-info">
+    <div class="dbz-heading">
+      DEBEATZGH <span style="color:#10B981">● ONLINE</span>
+    </div>
+    <div class="dbz-message-window">
+      <div class="dbz-messages">
+        <div>Discover innovative <b class="dbz-highlight">AI & Digital Tools</b></div>
+        <div>Explore business ideas and startup resources</div>
+        <div>Build your brand with modern digital solutions</div>
+        <div>Welcome to the <b class="dbz-highlight">Digital Experience Hub</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dbz-actions">
+    <button class="dbz-visit" id="dbzVisit">EXPLORE ↗</button>
+    <button class="dbz-close" id="dbzClose" aria-label="Minimize banner">×</button>
+  </div>
+</div>
+
+<div class="dbz-expand" id="dbzExpand">
+  <h3>Welcome to Debeatzgh Digital Hub</h3>
+  <p>
+    Explore a growing collection of digital resources, AI-powered
+    solutions, productivity tools, online business ideas,
+    creative projects and technology guides.
+    Discover practical resources to learn, create and grow.
+  </p>
+
+  <div class="dbz-tags">
+    <span class="dbz-tag">✦ AI Solutions</span>
+    <span class="dbz-tag">Business Tools</span>
+    <span class="dbz-tag">Digital Marketing</span>
+    <span class="dbz-tag">Web Development</span>
+    <span class="dbz-tag">Creative Resources</span>
+  </div>
+
+  <a class="dbz-launch" id="dbzLaunch"
+     href="[https://debeatzgh1.github.io/1/](https://debeatzgh1.github.io/posts/)">
+     Explore →
+  </a>
+</div>
+
+<button class="dbz-mini" id="dbzMini"
+        aria-label="Open Debeatzgh banner">✦</button>
+
+<script>
+(function(){
+  const root = document.getElementById('dbz-premium-banner');
+  if(!root || root.dataset.initialized) return;
+  root.dataset.initialized = 'true';
+
+  // EDIT YOUR DESTINATION HERE
+  const DESTINATION = 'https://debeatzgh1.github.io/AI-Tech-Mastery-Hub-/';
+
+  const float = root.querySelector('#dbzFloat');
+  const expand = root.querySelector('#dbzExpand');
+  const mini = root.querySelector('#dbzMini');
+
+  root.querySelector('#dbzLaunch').href = DESTINATION;
+
+  function openPanel(){
+    expand.style.display = 'block';
+    float.style.display = 'flex';
+    mini.style.display = 'none';
+  }
+
+  function minimize(){
+    expand.style.display = 'none';
+    float.style.display = 'none';
+    mini.style.display = 'grid';
+  }
+
+  function togglePanel(){
+    if(expand.style.display === 'block'){
+      expand.style.display = 'none';
+    }else{
+      openPanel();
+    }
+  }
+
+  root.querySelector('#dbzClose').addEventListener('click',minimize);
+  mini.addEventListener('click',openPanel);
+
+  root.querySelector('#dbzVisit').addEventListener('click',function(){
+    window.location.assign(DESTINATION);
+  });
+
+  float.querySelector('.dbz-info').addEventListener('click',togglePanel);
+  root.querySelector('#dbzLaunch').addEventListener('click',function(e){
+    e.preventDefault();
+    window.location.assign(DESTINATION);
+  });
+
+})();
+</script>
+</div>
+
+
 
 <html lang="en">
 <head>
