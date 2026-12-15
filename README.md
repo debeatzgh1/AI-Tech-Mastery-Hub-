@@ -231,7 +231,7 @@
   root.dataset.initialized = 'true';
 
   // EDIT YOUR DESTINATION HERE
-  const DESTINATION = 'https://debeatzgh1.github.io/AI-Tech-Mastery-Hub-/';
+  const DESTINATION = 'https://debeatzgh1.github.io/Digital-Creator-s-Essential-Guides-Tools/';
 
   const float = root.querySelector('#dbzFloat');
   const expand = root.querySelector('#dbzExpand');
