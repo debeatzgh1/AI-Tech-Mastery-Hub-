@@ -1127,7 +1127,7 @@ RESPONSIVE
                     onclick="openViewer(
                     'Digital Marketing Overview',
                     'https://github.com/debeatzgh1/TechAdapt-Solutions-Strategies-for-Modern-Startups-and-Individuals',
-                    'https://docs.google.com/presentation/d/193J0ARH2RRV0pGgujy4EUifdJ_9fZ0ueZ5_DW2El2Bo/export/pptx'
+                    'https://github.com/debeatzgh1/TechAdapt-Solutions-Strategies-for-Modern-Startups-and-Individuals'
                     )">
 
                     Open Slides
@@ -1135,7 +1135,7 @@ RESPONSIVE
                     </button>
 
                     <a class="btn btn-secondary"
-                    href="https://docs.google.com/presentation/d/193J0ARH2RRV0pGgujy4EUifdJ_9fZ0ueZ5_DW2El2Bo/export/pptx"
+                    href="https://debeatzgh1.github.io/Digital-Creator-s-Essential-Guides-Tools/"
                     target="_blank">
 
                     Download PPT
@@ -1182,7 +1182,7 @@ RESPONSIVE
                     onclick="openViewer(
                     'AI Productivity Tools',
                     'https://github.com/debeatzgh1/Digital-Creator-s-Essential-Guides-Tools',
-                    'https://docs.google.com/presentation/d/1rJh0nWaCWphF8aIYFuQW1oFheQeagrjH/export/pptx'
+                    'https://debeatzgh1.github.io/Decode-AI-starter-kit-/'
                     )">
 
                     Open Slides
@@ -1190,7 +1190,7 @@ RESPONSIVE
                     </button>
 
                     <a class="btn btn-secondary"
-                    href="https://docs.google.com/presentation/d/1rJh0nWaCWphF8aIYFuQW1oFheQeagrjH/export/pptx"
+                    href="https://debeatzgh1.github.io/Decode-AI-starter-kit-/"
                     target="_blank">
 
                     Download PPT
