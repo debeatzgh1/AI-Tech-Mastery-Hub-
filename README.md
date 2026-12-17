@@ -1071,8 +1071,8 @@ RESPONSIVE
                     <button class="btn btn-primary"
                     onclick="openViewer(
                     'AI Basics – Getting Started',
-                    'https://github.com/debeatzgh1/Digital-Creator-s-Essential-Guides-Tools',
-                    'https://docs.google.com/presentation/d/1qbzVn-V2perZlgAqqfZ4N9h7jiCIkm2k/export/pptx'
+                    'https://debeatzgh1.github.io/Decode-AI-starter-kit-/',
+                    'https://debeatzgh1.github.io/Decode-AI-starter-kit-/'
                     )">
 
                     Open Slides
@@ -1135,7 +1135,7 @@ RESPONSIVE
                     </button>
 
                     <a class="btn btn-secondary"
-                    href="https://debeatzgh1.github.io/Digital-Creator-s-Essential-Guides-Tools/"
+                    href="https://github.com/debeatzgh1/TechAdapt-Solutions-Strategies-for-Modern-Startups-and-Individuals"
                     target="_blank">
 
                     Download PPT
@@ -1181,7 +1181,7 @@ RESPONSIVE
                     <button class="btn btn-primary"
                     onclick="openViewer(
                     'AI Productivity Tools',
-                    'https://github.com/debeatzgh1/Digital-Creator-s-Essential-Guides-Tools',
+                    'https://debeatzgh1.github.io/Decode-AI-starter-kit-/',
                     'https://debeatzgh1.github.io/Decode-AI-starter-kit-/'
                     )">
 
