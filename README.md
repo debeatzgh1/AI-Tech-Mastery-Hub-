@@ -1071,8 +1071,8 @@ RESPONSIVE
                     <button class="btn btn-primary"
                     onclick="openViewer(
                     'AI Basics – Getting Started',
-                    'https://debeatzgh1.github.io/Decode-AI-starter-kit-/',
-                    'https://debeatzgh1.github.io/Decode-AI-starter-kit-/'
+                    'https://debeatzgh1.github.io/Digital-Creator-s-Essential-Guides-Tools/',
+                    'https://debeatzgh1.github.io/Digital-Creator-s-Essential-Guides-Tools/'
                     )">
 
                     Open Slides
@@ -1080,7 +1080,7 @@ RESPONSIVE
                     </button>
 
                     <a class="btn btn-secondary"
-                    href="https://docs.google.com/presentation/d/1qbzVn-V2perZlgAqqfZ4N9h7jiCIkm2k/export/pptx"
+                    href="https://debeatzgh1.github.io/Digital-Creator-s-Essential-Guides-Tools/"
                     target="_blank">
 
                     Download PPT
